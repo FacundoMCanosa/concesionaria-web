@@ -1,0 +1,85 @@
+<!-- itinerario_miercoles_molina_calderon/templates/vehiculos.html -->
+{% extends 'layout_web.html' %}
+
+{% block title %}Vehículos en Venta - Molina y Calderón{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vehiculos.css') }}">
+{% endblock %}
+
+{% block content %}
+    <header class="showroom-header">
+        <h1>Showroom TC</h1>
+        <p>Autos seleccionados para los amantes de los fierros. Pasión y potencia en cada unidad.</p>
+    </header>
+
+    <section>
+        <div class="grid-container">
+            <!-- Auto 1: Toyota -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='imagenes/toyota.jfif') }}" alt="Toyota Hilux SRX">
+                <div class="card-content">
+                    <h3>Toyota Hilux SRX 4x4</h3>
+                    <p class="specs">2023 | Diésel | Automática</p>
+                    <p class="desc">La pick-up líder del mercado. Potencia para el campo y confort para la ruta.</p>
+                    <a href="{{ url_for('formulario') }}" class="btn-consultar">Consultar Precio</a>
+                </div>
+            </div>
+
+            <!-- Auto 2: Ford (Ranger) -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='imagenes/ford.jfif') }}" alt="Ford Ranger Raptor">
+                <div class="card-content">
+                    <h3>Ford Ranger Raptor</h3>
+                    <p class="specs">2024 | Nafta V6 | 4x4</p>
+                    <p class="desc">Diseñada para volar sobre el terreno. Suspensión de competición de fábrica.</p>
+                    <a href="{{ url_for('formulario') }}" class="btn-consultar">Consultar Precio</a>
+                </div>
+            </div>
+
+            <!-- Auto 3: VW (Amarok) -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='imagenes/vw.jfif') }}" alt="Volkswagen Amarok V6">
+                <div class="card-content">
+                    <h3>Volkswagen Amarok V6</h3>
+                    <p class="specs">2022 | V6 TDI | Integral</p>
+                    <p class="desc">La potencia bruta hecha camioneta. Aceleración de auto deportivo.</p>
+                    <a href="{{ url_for('formulario') }}" class="btn-consultar">Consultar Precio</a>
+                </div>
+            </div>
+
+            <!-- Auto 4: Chevrolet (Cruze) -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='imagenes/chevrolet.jfif') }}" alt="Chevrolet Cruze Premier">
+                <div class="card-content">
+                    <h3>Chevrolet Cruze Premier</h3>
+                    <p class="specs">2023 | 1.4 Turbo | Sedán</p>
+                    <p class="desc">Tecnología y diseño aerodinámico. Ideal para la ciudad y viajes largos.</p>
+                    <a href="{{ url_for('formulario') }}" class="btn-consultar">Consultar Precio</a>
+                </div>
+            </div>
+
+            <!-- Auto 5: Mustang -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='imagenes/mustang.jfif') }}" alt="Ford Mustang GT">
+                <div class="card-content">
+                    <h3>Ford Mustang GT</h3>
+                    <p class="specs">2021 | V8 5.0 | Coupé</p>
+                    <p class="desc">El ícono americano. Pura sangre V8 para sentir la verdadera velocidad.</p>
+                    <a href="{{ url_for('formulario') }}" class="btn-consultar">Consultar Precio</a>
+                </div>
+            </div>
+
+            <!-- Auto 6: Cronos -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='imagenes/cronos.jfif') }}" alt="Fiat Cronos Precision">
+                <div class="card-content">
+                    <h3>Fiat Cronos Precision</h3>
+                    <p class="specs">2024 | 1.3 | CVT</p>
+                    <p class="desc">El auto de los argentinos. Económico, fiable y con estilo moderno.</p>
+                    <a href="{{ url_for('formulario') }}" class="btn-consultar">Consultar Precio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

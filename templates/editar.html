@@ -1,0 +1,58 @@
+<!-- itinerario_miercoles_molina_calderon/templates/editar.html -->
+
+{% extends 'layout_app.html' %}
+
+{% block content %}
+    <h2>Editar Vehículo: {{ auto['marca_modelo'] }} ({{ auto['chasis'] }})</h2>
+    <form method="POST" class="mt-4">
+        <!-- ... (el resto del formulario de edición no necesita cambios, ya que usa 'auto' que siempre estará definido en esta ruta) ... -->
+        <div class="mb-3">
+            <label for="marca_modelo" class="form-label">Marca y Modelo</label>
+            <input type="text" class="form-control" id="marca_modelo" name="marca_modelo" value="{{ auto['marca_modelo'] }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="version_anio_color_motor" class="form-label">Versión, Año, Color, Motor</label>
+            <input type="text" class="form-control" id="version_anio_color_motor" name="version_anio_color_motor" value="{{ auto['version_anio_color_motor'] }}">
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="kilometraje" class="form-label">Kilometraje</label>
+                <input type="number" class="form-control" id="kilometraje" name="kilometraje" value="{{ auto['kilometraje'] }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="precio_venta" class="form-label">Precio de Venta</label>
+                <input type="number" step="0.01" class="form-control" id="precio_venta" name="precio_venta" value="{{ auto['precio_venta'] }}" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="segmento" class="form-label">Segmento</label>
+                <select class="form-select" id="segmento" name="segmento">
+                    <option value="Pick-Up" {% if auto['segmento'] == 'Pick-Up' %}selected{% endif %}>Pick-Up</option>
+                    <option value="SUV" {% if auto['segmento'] == 'SUV' %}selected{% endif %}>SUV</option>
+                    <option value="Sedan" {% if auto['segmento'] == 'Sedan' %}selected{% endif %}>Sedan</option>
+                    <option value="Hatchback" {% if auto['segmento'] == 'Hatchback' %}selected{% endif %}>Hatchback</option>
+                    <option value="Otro" {% if auto['segmento'] == 'Otro' %}selected{% endif %}>Otro</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="condicion" class="form-label">Condición</label>
+                <select class="form-select" id="condicion" name="condicion">
+                    <option value="0km" {% if auto['condicion'] == '0km' %}selected{% endif %}>0km</option>
+                    <option value="Usado" {% if auto['condicion'] == 'Usado' %}selected{% endif %}>Usado</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="flujo_venta" class="form-label">Estado de Venta</label>
+                <select class="form-select" id="flujo_venta" name="flujo_venta">
+                    <option value="Disponible" {% if auto['flujo_venta'] == 'Disponible' %}selected{% endif %}>Disponible</option>
+                    <option value="Reservado" {% if auto['flujo_venta'] == 'Reservado' %}selected{% endif %}>Reservado</option>
+                    <option value="En Preparación" {% if auto['flujo_venta'] == 'En Preparación' %}selected{% endif %}>En Preparación</option>
+                    <option value="Vendido" {% if auto['flujo_venta'] == 'Vendido' %}selected{% endif %}>Vendido</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Actualizar Vehículo</button>
+        <a href="{{ url_for('inventario_index') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

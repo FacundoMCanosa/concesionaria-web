@@ -1,0 +1,60 @@
+/* carpeta principal/static/css/formulario.css */
+
+/* Ajuste para el tema oscuro */
+main {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+form {
+    background-color: #222; /* Fondo oscuro */
+    color: #eee;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border-top: 5px solid #e74c3c;
+}
+
+fieldset {
+    border: 1px solid #444;
+    margin-bottom: 25px;
+}
+
+legend {
+    color: #e74c3c; /* Rojo TC */
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+label {
+    color: #ccc;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+    background-color: #333;
+    border: 1px solid #555;
+    color: white;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #e74c3c;
+}
+
+input[type="submit"] {
+    background-color: #e74c3c;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+input[type="submit"]:hover {
+    background-color: #c0392b;
+}

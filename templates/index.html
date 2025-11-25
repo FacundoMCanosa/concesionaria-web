@@ -1,0 +1,77 @@
+<!-- itinerario_miercoles_molina_calderon/templates/index.html -->
+{% extends 'layout_web.html' %}
+
+{% block title %}Inicio - MOLINA Y CALDERON{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+    <header class="hero-section">
+        <h1>CONCESIONARIA MOLINA Y CALDERON</h1>
+        <p>Donde la tradición del Turismo Carretera se encuentra con tu próximo auto.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('vehiculos') }}" class="btn-race">Ver Showroom</a>
+            <a href="{{ url_for('formulario') }}" class="btn-race-outline">Contactar Ahora</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Sección de Identidad (Misión y Visión) -->
+        <section id="identidad" class="race-grid">
+            <div class="info-card">
+                <h2>🏁 Nuestra Misión</h2>
+                <p>Brindar a cada argentino la posibilidad de acceder a vehículos confiables y potentes, manteniendo viva la llama de la pasión automovilística. Nos dedicamos a conectar conductores con máquinas que transmiten seguridad y emoción en cada kilómetro.</p>
+            </div>
+            <div class="info-card">
+                <h2>🏆 Nuestra Visión</h2>
+                <p>Ser la concesionaria líder en el país, reconocida no solo por la calidad de nuestro parque automotor, sino por honrar la historia del automovilismo nacional, ofreciendo una experiencia de compra transparente, ágil y apasionada como una final de TC.</p>
+            </div>
+        </section>
+
+         <!-- NUEVA SECCIÓN DE VIDEO -->
+        <section id="video-tc" class="video-section">
+            <h2>🏁 Viví la Pasión del Automovilismo</h2>
+            <p>En Molina y Calderón compartimos la misma adrenalina que vos. Sentí la potencia.</p>
+            
+            <div class="video-wrapper">
+                <!-- Reemplaza el ID 'HZ_33UzgReA' por el video que quieras -->
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/3Bob--xH-Qw?si=asUJBUlU4fZ6L64H" 
+                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
+                encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+        <!-- FIN NUEVA SECCIÓN DE VIDEO -->
+
+        <!-- Información Útil -->
+        <section id="info-util">
+            <h2>Información para el Piloto (Cliente)</h2>
+            <div class="tips-container">
+                <div class="tip">
+                    <h3>📝 Documentación al Día</h3>
+                    <p>Todos nuestros autos se entregan transferidos. Solo necesitas tu DNI y constancia de CUIL. Nosotros nos encargamos de la gestoría para que salgas manejando.</p>
+                </div>
+                <div class="tip">
+                    <h3>💰 Financiación en Pista</h3>
+                    <p>Ofrecemos créditos prendarios y financiación directa. Aceptamos tu usado como parte de pago al mejor precio del mercado.</p>
+                </div>
+                <div class="tip">
+                    <h3>🛠️ Garantía Mecánica</h3>
+                    <p>Cada unidad es revisada por especialistas en motores de competición. Ofrecemos garantía de motor y caja por 6 meses en usados seleccionados.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="navegacion-rapida">
+            <h2>¿Listo para largar?</h2>
+            <p>Explora nuestras categorías principales:</p>
+            <div class="nav-links">
+                <a href="{{ url_for('vehiculos') }}">Camionetas 4x4</a>
+                <a href="{{ url_for('vehiculos') }}">Autos Deportivos</a>
+                <a href="{{ url_for('vehiculos') }}">Sedanes Familiares</a>
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,63 @@
+<!-- itinerario_miercoles_molina_calderon/templates/index_app.html -->
+
+{% extends 'layout_app.html' %}
+
+{% block content %}
+    <h1 class="mb-4">Inventario de Vehículos</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Buscar Vehículo</h5>
+            <!-- ¡CORREGIDO! El action ahora apunta a la ruta de búsqueda correcta -->
+            <form method="GET" action="{{ url_for('inventario_index') }}">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="query" placeholder="Buscar por Marca, Modelo, Segmento o Condición..." value="{{ query or '' }}">
+                    <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Chasis</th>
+                    <th>Marca y Modelo</th>
+                    <th>Detalles</th>
+                    <th>KM</th>
+                    <th>Precio</th>
+                    <th>Segmento</th>
+                    <th>Condición</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for auto in autos %}
+                <tr>
+                    <td>{{ auto['chasis'] }}</td>
+                    <td>{{ auto['marca_modelo'] }}</td>
+                    <td>{{ auto['version_anio_color_motor'] }}</td>
+                    <td>{{ "{:,.0f}".format(auto['kilometraje']).replace(',', '.') }}</td>
+                    <td>${{ "{:,.2f}".format(auto['precio_venta']).replace(',', 'X').replace('.', ',').replace('X', '.') }}</td>
+                    <td>{{ auto['segmento'] }}</td>
+                    <td>{{ auto['condicion'] }}</td>
+                    <td><span class="badge bg-info text-dark">{{ auto['flujo_venta'] }}</span></td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a href="{{ url_for('vender', chasis=auto['chasis']) }}" class="btn btn-success btn-sm" onclick="return confirm('¿Confirmar la venta de este vehículo?')">Vender</a>
+                            <a href="{{ url_for('editar', chasis=auto['chasis']) }}" class="btn btn-warning btn-sm">Editar</a>
+                            <a href="{{ url_for('eliminar', chasis=auto['chasis']) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que quieres eliminar este vehículo? Esta acción no se puede deshacer.')">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center">No hay vehículos que coincidan con la búsqueda o no hay vehículos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

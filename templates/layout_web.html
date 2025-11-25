@@ -1,0 +1,31 @@
+<!-- itinerario_miercoles_molina_calderon/templates/layout_web.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilosgenerales.css') }}">
+    {% block styles %}{% endblock %}
+    <title>{% block title %}MOLINA Y CALDERON - Pasión por los Fierros{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+            <!-- Cambio de Productos a Vehículos -->
+            <li><a href="{{ url_for('vehiculos') }}">Vehículos</a></li>
+            <li><a href="{{ url_for('formulario') }}">Contacto</a></li>
+            <li><a href="{{ url_for('inventario_index') }}">Zona Admin</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Concesionaria MOLINA Y CALDERON | Pasión Argentina | 
+            EES N°23 Itinerario Informatica - Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

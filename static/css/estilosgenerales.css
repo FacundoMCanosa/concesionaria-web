@@ -1,0 +1,81 @@
+/* carpeta principal/static/css/estilosgenerales.css */
+
+/* Estilos Generales para todo el sitio - TEMA TURISMO CARRETERA */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Fondo uniforme: Gradiente gris oscuro asfalto con un toque sutil */
+    background: linear-gradient(135deg, #1c1c1c 0%, #2d3436 100%);
+    color: #f4f4f4; /* Texto claro para contraste */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Barra de Navegación Racing --- */
+nav {
+    background-color: #111; /* Negro neumático */
+    padding: 1rem 0;
+    /* Borde inferior como bandera a cuadros o línea de meta */
+    border-bottom: 4px solid #e74c3c; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background-color: #e74c3c; /* Rojo intenso TC */
+    color: #fff;
+    border-color: #c0392b;
+    transform: skew(-10deg); /* Efecto de velocidad */
+}
+
+/* --- Contenedor Principal --- */
+main {
+    flex: 1; /* Empuja el footer hacia abajo */
+}
+
+/* Títulos Generales */
+h1, h2, h3 {
+    font-style: italic; /* Sensación de movimiento */
+}
+
+/* --- Footer Racing --- */
+footer {
+    background-color: #111;
+    color: #bbb;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 40px;
+    border-top: 3px solid #e74c3c;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
